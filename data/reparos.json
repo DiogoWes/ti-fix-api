@@ -1,0 +1,6 @@
+[
+  { "id": 1, "nome": "Formatação com backup", "preco": 120, "tipoEquipamento": "notebook", "garantiaDias": 30 },
+  { "id": 2, "nome": "Troca de tela", "preco": 350, "tipoEquipamento": "celular", "garantiaDias": 90 },
+  { "id": 3, "nome": "Limpeza e troca de pasta térmica", "preco": 90, "tipoEquipamento": "desktop", "garantiaDias": 15 },
+  { "id": 4, "nome": "Desentupimento de cabeça de impressão", "preco": 80, "tipoEquipamento": "impressora", "garantiaDias": 30 }
+]

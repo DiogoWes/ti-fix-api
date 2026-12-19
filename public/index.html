@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TI Fix - Assistência Técnica</title>
+<style>
+  :root { --azul:#1F3A5F; --verde:#2F7F86; --fundo:#f3f6f8; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: Segoe UI, Arial, sans-serif; background:var(--fundo); color:#222; }
+  header { background:var(--azul); color:#fff; padding:18px 24px; }
+  header h1 { margin:0; font-size:1.4rem; } header p { margin:4px 0 0; opacity:.8; font-size:.9rem; }
+  main { max-width:960px; margin:24px auto; padding:0 16px; display:grid; gap:20px; }
+  section { background:#fff; border-radius:10px; padding:18px 20px; box-shadow:0 1px 4px rgba(0,0,0,.08); }
+  h2 { margin-top:0; color:var(--azul); font-size:1.1rem; }
+  table { width:100%; border-collapse:collapse; font-size:.92rem; }
+  th, td { text-align:left; padding:8px; border-bottom:1px solid #e3e8ec; }
+  th { background:#e7eef0; }
+  form { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:10px; align-items:end; }
+  label { font-size:.8rem; display:grid; gap:4px; }
+  input, select { padding:8px; border:1px solid #bcc7cf; border-radius:6px; font-size:.95rem; }
+  button { background:var(--verde); color:#fff; border:0; padding:9px 14px; border-radius:6px; cursor:pointer; font-size:.95rem; }
+  button.excluir { background:#b3402f; padding:5px 10px; font-size:.8rem; }
+  .msg { margin-top:10px; font-size:.9rem; min-height:1.2em; } .erro { color:#b3402f; } .ok { color:#1d7a4a; }
+</style>
+</head>
+<body>
+<header><h1>TI Fix - Assistência Técnica</h1><p>Catálogo de serviços de reparo e manutenção</p></header>
+<main>
+  <section>
+    <h2>Serviços cadastrados</h2>
+    <table>
+      <thead><tr><th>ID</th><th>Serviço</th><th>Equipamento</th><th>Garantia</th><th>Preço</th><th></th></tr></thead>
+      <tbody id="lista"></tbody>
+    </table>
+  </section>
+  <section>
+    <h2>Novo serviço</h2>
+    <form id="formReparo">
+      <label>Nome <input name="nome" required></label>
+      <label>Preço (R$) <input name="preco" type="number" step="0.01" required></label>
+      <label>Equipamento
+        <select name="tipoEquipamento"><option>notebook</option><option>desktop</option><option>celular</option><option>impressora</option></select>
+      </label>
+      <label>Garantia (dias) <input name="garantiaDias" type="number" value="30" required></label>
+      <button>Cadastrar</button>
+    </form>
+    <div id="msgReparo" class="msg"></div>
+  </section>
+  <section>
+    <h2>Acesso</h2>
+    <form id="formLogin">
+      <label>E-mail <input name="email" type="email" required></label>
+      <label>Senha <input name="senha" type="password" required></label>
+      <button>Entrar</button>
+    </form>
+    <div id="msgLogin" class="msg"></div>
+  </section>
+</main>
+<script>
+const $ = (s) => document.querySelector(s);
+const moeda = (v) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+const mostrar = (el, texto, ok) => { el.textContent = texto; el.className = "msg " + (ok ? "ok" : "erro"); };
+
+async function carregar() {
+  const dados = await (await fetch("/reparos")).json();
+  $("#lista").innerHTML = dados.map((r) => `<tr><td>${r.id}</td><td>${r.nome}</td><td>${r.tipoEquipamento}</td><td>${r.garantiaDias} dias</td><td>${moeda(r.preco)}</td><td><button class="excluir" data-id="${r.id}">Excluir</button></td></tr>`).join("");
+}
+$("#lista").addEventListener("click", async (e) => {
+  if (!e.target.dataset.id) return;
+  await fetch("/reparos/" + e.target.dataset.id, { method: "DELETE" });
+  carregar();
+});
+async function enviar(url, form) {
+  const corpo = Object.fromEntries(new FormData(form));
+  if (corpo.preco) corpo.preco = Number(corpo.preco);
+  if (corpo.garantiaDias) corpo.garantiaDias = Number(corpo.garantiaDias);
+  const r = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(corpo) });
+  return { ok: r.ok, dados: await r.json() };
+}
+$("#formReparo").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const r = await enviar("/reparos", e.target);
+  mostrar($("#msgReparo"), r.ok ? "Serviço cadastrado!" : r.dados.erro, r.ok);
+  if (r.ok) { e.target.reset(); carregar(); }
+});
+$("#formLogin").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const r = await enviar("/login", e.target);
+  mostrar($("#msgLogin"), r.ok ? "Bem-vindo(a), " + r.dados.usuario.nome + "!" : r.dados.erro, r.ok);
+});
+carregar();
+</script>
+</body>
+</html>

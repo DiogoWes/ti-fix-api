@@ -1,0 +1,75 @@
+### Requisições de teste (extensão "REST Client" do VS Code ou importe no Thunder Client / Postman)
+@base = http://localhost:3000
+
+### Listagem (200)
+GET {{base}}/reparos
+
+### Busca por ID (200) / ID inexistente (404) / ID inválido (400)
+GET {{base}}/reparos/1
+###
+GET {{base}}/reparos/999
+###
+GET {{base}}/reparos/abc
+
+### Cadastro (201)
+POST {{base}}/reparos
+Content-Type: application/json
+
+{ "nome": "Instalação de SSD", "preco": 200, "tipoEquipamento": "notebook", "garantiaDias": 60 }
+
+### Bloqueio do middleware do tema - tipo de equipamento inválido (400)
+POST {{base}}/reparos
+Content-Type: application/json
+
+{ "nome": "Conserto", "preco": 100, "tipoEquipamento": "geladeira", "garantiaDias": 30 }
+
+### Bloqueio do middleware do tema - garantia acima de 365 dias (400)
+POST {{base}}/reparos
+Content-Type: application/json
+
+{ "nome": "Conserto", "preco": 100, "tipoEquipamento": "notebook", "garantiaDias": 999 }
+
+### Validação padrão - nome vazio e preço <= 0 (400)
+POST {{base}}/reparos
+Content-Type: application/json
+
+{ "nome": "", "preco": -5, "tipoEquipamento": "notebook", "garantiaDias": 30 }
+
+### Edição (200)
+PUT {{base}}/reparos/1
+Content-Type: application/json
+
+{ "nome": "Formatação completa", "preco": 130, "tipoEquipamento": "notebook", "garantiaDias": 45 }
+
+### Exclusão (204)
+DELETE {{base}}/reparos/2
+
+### Cadastro de usuário (201) - repita para CADA integrante do grupo
+POST {{base}}/usuarios
+Content-Type: application/json
+
+{ "nome": "Nome Completo do Integrante", "email": "integrante@exemplo.com", "senha": "senha123" }
+
+### Usuário inválido - e-mail sem @ (400)
+POST {{base}}/usuarios
+Content-Type: application/json
+
+{ "nome": "Fulano", "email": "semarroba", "senha": "123" }
+
+### Login válido (200)
+POST {{base}}/login
+Content-Type: application/json
+
+{ "email": "diogo@exemplo.com", "senha": "senha123" }
+
+### Login inválido (401)
+POST {{base}}/login
+Content-Type: application/json
+
+{ "email": "diogo@exemplo.com", "senha": "errada" }
+
+### Login sem senha (400)
+POST {{base}}/login
+Content-Type: application/json
+
+{ "email": "diogo@exemplo.com" }
