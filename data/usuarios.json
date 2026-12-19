@@ -4,5 +4,35 @@
     "nome": "Diogo Wesley Queiroga Ugulino",
     "email": "diogo@exemplo.com",
     "senha": "ba3de1cef540fc3c463cfeb993933525:e8454f59f5a6dd147e34c282dfb23811528c40b78f6149531b19d3458e26695b"
+  },
+  {
+    "id": 2,
+    "nome": "Jucianne da Silva Cruz",
+    "email": "jucianne@exemplo.com",
+    "senha": "526c9bdda658ea01b5dceed44f916a6a:cb5218b8c93003a94d23853923510040593ef7007409bac42b76cddf57386f4c"
+  },
+  {
+    "id": 3,
+    "nome": "Lucas Vinicius Bezerra Rodrigues",
+    "email": "lucas@exemplo.com",
+    "senha": "0751e4f3e9b7ec65131be0b24d9654d7:641c1dd4d8bb73bb0bd0053c73af7ec92033be9d21add2e4e4c24961efb4abdd"
+  },
+  {
+    "id": 4,
+    "nome": "Gabriel Santos de Oliveira Silva",
+    "email": "gabriel@exemplo.com",
+    "senha": "610a1b27dc510676976fc8a2b071d041:be379aa3a5dac373f2bf9cb2e3b4b5aa6733423d5e979c1a2efcbdd5d099b695"
+  },
+  {
+    "id": 5,
+    "nome": "Vagner Hian Pereira de Lima",
+    "email": "vagner@exemplo.com",
+    "senha": "6c292aa611f84cac0597ad2113831096:8edfa78aaf7353167a060e52798ce80d8162de65ec9eba81b804a76208105231"
+  },
+  {
+    "id": 6,
+    "nome": "Julio Cesar Lourenco da Silva",
+    "email": "julio@exemplo.com",
+    "senha": "2443308bf0b03510f9a38ebd1ed71884:e438083a4e5523a3bad1530afb17cd1d48477f4f09225710388d8fc0716d52f3"
   }
 ]

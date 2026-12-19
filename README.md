@@ -16,11 +16,14 @@ Campos do reparo: `id`, `nome`, `preco` e os **campos específicos do tema**:
 
 ## Integrantes
 
-> Preencher com o nome completo de **todos** os integrantes (até 6). Todos precisam estar em `data/usuarios.json` (veja "Como cadastrar os integrantes").
-
 1. Diogo Wesley Queiroga Ugulino
-2. (nome completo do integrante 2)
-3. (nome completo do integrante 3)
+2. Jucianne da Silva Cruz
+3. Lucas Vinicius Bezerra Rodrigues
+4. Gabriel Santos de Oliveira Silva
+5. Vagner Hian Pereira de Lima
+6. Julio Cesar Lourenco da Silva
+
+Todos constam em `data/usuarios.json` (e-mails fictícios, senha de teste `senha123`).
 
 ## Tecnologias
 
@@ -63,15 +66,15 @@ Middlewares globais em todas as rotas: `cors`, `express.json()` e **log global**
 
 As senhas **não** ficam em texto puro: o campo `senha` do `usuarios.json` guarda o hash (`salt:hash`, algoritmo scrypt do próprio Node).
 
-## Como cadastrar os integrantes
+## Como cadastrar novos usuários
 
-Com o servidor rodando, envie um `POST /usuarios` para cada integrante (modelo em `requests.http`):
+Com o servidor rodando, envie um `POST /usuarios` (modelo em `requests.http`):
 
 ```json
 { "nome": "Nome Completo", "email": "email@exemplo.com", "senha": "uma-senha" }
 ```
 
-O `data/usuarios.json` já vem com o integrante 1 (login de teste: `diogo@exemplo.com` / `senha123`). Depois de cadastrar os demais, faça commit do `data/usuarios.json` atualizado.
+O `data/usuarios.json` já vem com os 6 integrantes. Login de teste: `diogo@exemplo.com` / `senha123`.
 
 ## Prints de testes
 
